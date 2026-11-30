@@ -30,6 +30,6 @@ http:
     status: 200
 
 command:
-  /etc/goss/health_check.sh --min_sync_pct=100:
+  /etc/goss/health_check.sh --min_sync_pct=100 --min_peers=1 --max_stale_min=30:
     exit-status: 0
     timeout: 5000 # in milliseconds

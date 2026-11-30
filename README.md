@@ -454,6 +454,8 @@ For fast health check the Ansible playbook can be run, note that the above Terra
 cd ansible && ansible-playbook health-check.yml --limit=tag_env_test
 ```
 
+The checks that reach the node through its public address (API on `healthcheck_port` and middleware) can be skipped by setting `external_health_check: false`, e.g. in the `ansible_vars` of a config whose API port is not reachable from the machine running Ansible. The local and goss checks still run.
+
 Don't forget to cleanup the test environment after the tests are completed:
 
 ```bash
