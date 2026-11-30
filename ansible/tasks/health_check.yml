@@ -27,6 +27,7 @@
     timeout: 5
     status_code: 200
   connection: local
+  when: external_health_check | default(true) | bool
   tags: [health-check]
 
 - name: Local Middleware Health check
@@ -51,6 +52,7 @@
   when:
     - mdw_healthcheck_enable is defined
     - mdw_healthcheck_enable|bool
+    - external_health_check | default(true) | bool
   connection: local
   tags: [health-check]
 
