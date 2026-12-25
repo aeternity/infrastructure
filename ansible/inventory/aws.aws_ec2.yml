@@ -11,6 +11,12 @@ regions:
   - us-west-2
 hostnames:
   - ip-address
+# Only running hosts that run a node: the mdw load balancers run Caddy only
+filters:
+  instance-state-name: running
+exclude_filters:
+  - tag:kind:
+      - lb
 keyed_groups:
   # add hosts to tag_Name_Value groups for each Name/Value tag pair
   - prefix: tag
